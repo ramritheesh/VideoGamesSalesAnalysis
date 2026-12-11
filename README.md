@@ -1,230 +1,75 @@
-# 🎮 Video Games Sales Data Analysis
+# Video Games Sales Exploratory Data Analysis
 
-## 📌 Project Overview
+Exploratory data analysis and visualization notebook (`VideoGamesProject.ipynb`) analyzing **5,909** video game sales records (`VideoGamesSales.csv`) across platforms, genres, regions, and release years (`2010–2017`) using **Python**, **Pandas**, **NumPy**, **Matplotlib**, and **Seaborn**.
 
-This project analyzes video game sales data using Python to identify sales patterns and trends across different countries, regions, platforms, genres, and years.
-
-The project focuses on **data cleaning, preprocessing, exploratory data analysis (EDA), and data visualization** using popular Python data analysis libraries.
-
----
-
-## 🎯 Objectives
-
-- Clean and preprocess raw video game sales data
-- Handle missing and duplicate values
-- Standardize categorical data
-- Detect and handle sales outliers
-- Analyze national and global video game sales
-- Compare sales across countries and regions
-- Visualize sales patterns using different types of charts
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-EDA%20%26%20Cleaning-150458?logo=pandas&logoColor=white)
+![Tests](https://img.shields.io/badge/Automated%20Tests-None-9CA3AF)
 
 ---
 
-## 🛠️ Technologies Used
+## Dataset & Cleaning Steps (`VideoGamesProject.ipynb`)
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Jupyter Notebook
+- **Dataset (`VideoGamesSales.csv`):** `5,909` rows × `15` columns (`Rank`, `Name`, `Platform`, `Year`, `Month`, `Genre`, `Publisher`, `Country`, `City`, `State`, `Region`, `NA_Sales`, `Global_Sales`, `NA_Profit`, `Global_Profit`) spanning `2010–2017`, `12` genres, and `26` platforms.
+- **Cleaning & Standardization Implemented:**
+  1. Removes `16` exact duplicate rows via `drop_duplicates()`.
+  2. Imputes missing `Region` values (`27` rows) with `'North'`.
+  3. Strips currency `$` prefixes from `NA_Sales`, coerces to numeric, and standardizes `Country` naming (`'USA'` → `'United States'`, `.str.title()`).
+  4. Renames sales and profit columns (`NA_Sales` → `National Sales`, `Global_Sales` → `Global Sales`, `NA_Profit` → `National Profit`, `Global_Profit` → `Global Profit`).
+  5. Caps `National Sales` outliers at the 95th percentile using `np.where(...)`.
 
 ---
 
-## 📂 Project Structure
+## Implemented Visualizations
+
+1. **Regional & Country Sales Bar Plot:** `sns.barplot` comparing summed `National Sales` across `Region` and `Country`.
+2. **Genre & Country Distribution Box Plot:** `sns.boxplot` of `National Sales` grouped by `Country` and `Genre` (`showmeans=True`).
+3. **National vs. Global Share Pie Charts:** Side-by-side `matplotlib` pie charts comparing `National Sales` and `Global Sales` split by `Country`.
+4. **Yearly Sales Plot:** `plt.plot` rendering `National Sales` and `Global Sales` series against `Year`.
+
+---
+
+## Project Structure
 
 ```text
-VideoGamesProject/
-│
-├── VideoGamesProject.ipynb
-├── VideoGamesSales.csv
+VideoGamesSalesAnalysis/
+├── VideoGamesProject.ipynb    # 7-cell cleaning & visualization notebook
+├── VideoGamesSales.csv        # 5,909-row sales dataset
 └── README.md
 ```
 
 ---
 
-## 🧹 Data Cleaning and Preprocessing
-
-The dataset is cleaned before performing the analysis.
-
-### 1. Removing Duplicate Records
-
-```python
-df = df.drop_duplicates()
-```
-
-Duplicate rows are removed to prevent repeated records from affecting the analysis.
-
-### 2. Handling Missing Values
-
-Missing region values are filled with an appropriate value.
-
-```python
-df['Region'] = df['Region'].fillna('North')
-```
-
-Missing National Sales values are handled using the average sales value.
-
-### 3. Converting Sales Data
-
-Currency symbols are removed and sales values are converted into numeric format.
-
-```python
-df['NA_Sales'] = df['NA_Sales'].replace('[$]', '', regex=True)
-df['NA_Sales'] = pd.to_numeric(df['NA_Sales'], errors='coerce')
-```
-
-### 4. Standardizing Country Names
-
-Country names are standardized for consistency.
-
-```python
-df['Country'] = df['Country'].replace({'USA': 'United States'})
-df['Country'] = df['Country'].str.title()
-```
-
-### 5. Renaming Columns
-
-Columns are renamed to make them easier to understand.
-
-Examples:
-
-- `NA_Sales` → `National Sales`
-- `Global_Sales` → `Global Sales`
-- `NA_Profit` → `National Profit`
-- `Global_Profit` → `Global Profit`
-
-### 6. Handling Outliers
-
-Extreme National Sales values are capped using the **95th percentile**.
-
-```python
-sales_cap = df['National Sales'].quantile(0.95)
-
-df['National Sales'] = np.where(
-    df['National Sales'] > sales_cap,
-    sales_cap,
-    df['National Sales']
-)
-```
-
-This reduces the effect of unusually large sales values on the analysis.
-
----
-
-## 📊 Exploratory Data Analysis & Visualizations
-
-### 📊 National Sales by Region and Country
-
-A bar chart is used to compare total National Sales across different regions and countries.
-
-This helps identify regions and countries contributing the most to video game sales.
-
----
-
-### 📦 National Sales by Country and Genre
-
-A box plot is used to understand the distribution of National Sales across countries while comparing different video game genres.
-
-It also helps identify the spread and central tendency of sales.
-
----
-
-### 🥧 National vs Global Sales by Country
-
-Pie charts are used to visualize each country's contribution to:
-
-- National Sales
-- Global Sales
-
-This provides an easy comparison of the geographical distribution of video game sales.
-
----
-
-### 📈 National and Global Sales Over Time
-
-A line chart is used to analyze changes in National and Global Sales across different years.
-
-This helps identify historical sales trends and changes in the video game market.
-
----
-
-## 📚 Libraries
-
-```python
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
-import seaborn as sns
-```
-
----
-
-## 🚀 How to Run the Project
-
-### 1. Clone the repository
+## Running Locally
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
+git clone https://github.com/ramritheesh/VideoGamesSalesAnalysis.git
+cd VideoGamesSalesAnalysis
 
-### 2. Install the required libraries
-
-```bash
+python3 -m venv .venv
+source .venv/bin/activate
 pip install pandas numpy matplotlib seaborn jupyter
 ```
 
-### 3. Open Jupyter Notebook
+Before running all cells, update Cell 1 in `VideoGamesProject.ipynb` from `'D:/Jupyter/VideoGamesSales.csv'` to `'VideoGamesSales.csv'`, then launch Jupyter:
 
 ```bash
-jupyter notebook
+jupyter notebook VideoGamesProject.ipynb
 ```
 
-### 4. Open
+---
 
-```text
-VideoGamesProject.ipynb
-```
+## Limitations & Notes
 
-Run the notebook cells sequentially to perform the analysis.
+- **Hardcoded Local CSV Path:** Cell 1 loads `'D:/Jupyter/VideoGamesSales.csv'`, which must be switched to `'VideoGamesSales.csv'` for cross-platform execution.
+- **Saved Cell Outputs vs. Committed CSV:** Cached cell outputs inside `VideoGamesProject.ipynb` reflect an earlier local CSV state (where `Rank 2` showed `1140.0` `National Sales`), whereas the committed `VideoGamesSales.csv` begins with `Wii Sports` (`NA_Sales $41.49`, `Global_Sales 82.74`). Re-running all cells regenerates outputs directly against `VideoGamesSales.csv`.
+- **Line Chart Granularity & Tooling:** Cell 5 plots row-level sales directly against `Year` without prior `.groupby('Year').sum()` aggregation; no `requirements.txt`, automated tests, CI workflows, or `LICENSE` file are present.
 
 ---
 
-## 📈 Key Skills Demonstrated
+## Author
 
-- Data Cleaning
-- Data Preprocessing
-- Exploratory Data Analysis (EDA)
-- Missing Value Handling
-- Outlier Handling
-- Data Aggregation
-- Data Visualization
-- Pandas Data Manipulation
-- NumPy
-- Matplotlib
-- Seaborn
-
----
-
-## 🔮 Future Improvements
-
-The project can be extended by:
-
-- Analyzing the best-selling video game genres
-- Finding the most successful publishers
-- Comparing sales across gaming platforms
-- Creating correlation analysis between sales and profit
-- Building an interactive Power BI or Tableau dashboard
-- Developing a machine learning model to predict video game sales
-
----
-
-## 👤 Author
-
-**KILARI VENKATA RAM RITHEESH**
-### 🔗 Connect with Me
-
-- **LinkedIn:** [KILARI VENKATA RAM RITHEESH](https://www.linkedin.com/in/kilari-venkata-ram-ritheesh-068122300/)
-- **GitHub:** [KILARI VENKATA RAM RITHEESH](https://github.com/ramritheesh)
-
-Video Games Sales Data Analysis Project
+**Ram Ritheesh**
+- GitHub: [github.com/ramritheesh](https://github.com/ramritheesh)
+- LinkedIn: [linkedin.com/in/k-v-ram-ritheesh](https://www.linkedin.com/in/k-v-ram-ritheesh/)
